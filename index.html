@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="ru" data-lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FurnitureFlow — Премиальная мебель на заказ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/main.css" />
+  </head>
+  <body>
+    <nav class="navbar" id="navbar">
+      <div class="container navbar-inner">
+        <a href="index.html" class="navbar-brand">
+          <span class="brand-mark">F</span>
+          <span class="brand-text">FurnitureFlow</span>
+        </a>
+        <button class="navbar-toggle" id="navbarToggle" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="navbar-menu" id="navbarMenu">
+          <a href="catalog.html" data-i18n="nav.catalog">Каталог</a>
+          <a href="configurator.html" data-i18n="nav.configurator"
+            >Конфигуратор</a
+          >
+          <a href="projects.html" data-i18n="nav.projects">Проекты</a>
+          <a href="about.html" data-i18n="nav.about">О компании</a>
+          <a href="contacts.html" data-i18n="nav.contacts">Контакты</a>
+          <div class="navbar-tools">
+            <div class="lang-dropdown" id="langDropdown">
+              <button
+                class="lang-current"
+                id="langCurrent"
+                aria-label="Language"
+              >
+                <span class="lang-flag flag-ru" id="langFlag"></span>
+                <span id="langCode">RU</span>
+                <svg
+                  width="10"
+                  height="10"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </button>
+              <div class="lang-menu">
+                <button data-lang="ru" class="active">
+                  <span class="lang-flag flag-ru"></span>Русский
+                </button>
+                <button data-lang="uz">
+                  <span class="lang-flag flag-uz"></span>O'zbekcha
+                </button>
+                <button data-lang="en">
+                  <span class="lang-flag flag-en"></span>English
+                </button>
+              </div>
+            </div>
+            <div class="currency-toggle" id="currencyToggle">
+              <button data-currency="UZS" class="active">UZS</button>
+              <button data-currency="USD">USD</button>
+            </div>
+            <a href="account.html" class="nav-icon" aria-label="Account">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+              >
+                <circle cx="12" cy="8" r="4" />
+                <path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2" />
+              </svg>
+            </a>
+            <a href="cart.html" class="nav-icon" aria-label="Cart">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+              >
+                <path
+                  d="M6 2l-2 4v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6l-2-4H6z"
+                />
+                <path d="M4 6h16" />
+                <path d="M16 10a4 4 0 0 1-8 0" />
+              </svg>
+              <span class="cart-count" id="cartCount">0</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="hero-media">
+        <img
+          src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=2000&auto=format&fit=crop"
+          alt="Interior"
+          loading="eager"
+        />
+        <div class="hero-overlay"></div>
+      </div>
+      <div class="hero-content container">
+        <div class="hero-eyebrow" data-i18n="hero.eyebrow">
+          Студия индивидуальной мебели
+        </div>
+        <h1 class="hero-title" data-i18n="hero.title">
+          Мебель, созданная под ваше пространство
+        </h1>
+        <p class="hero-subtitle" data-i18n="hero.subtitle">
+          Индивидуальные размеры, продуманные материалы и полный контроль заказа
+          — от идеи до установки.
+        </p>
+        <div class="hero-actions">
+          <a href="catalog.html" class="btn btn-primary" data-i18n="hero.cta1"
+            >Смотреть коллекцию</a
+          >
+          <a
+            href="configurator.html"
+            class="btn btn-ghost"
+            data-i18n="hero.cta2"
+            >Рассчитать проект</a
+          >
+        </div>
+      </div>
+      <div class="hero-scroll">
+        <span data-i18n="hero.scroll">Прокрутите вниз</span>
+        <svg
+          width="16"
+          height="32"
+          viewBox="0 0 16 32"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+        >
+          <rect x="1" y="1" width="14" height="30" rx="7" />
+          <line x1="8" y1="6" x2="8" y2="12" />
+        </svg>
+      </div>
+    </header>
+
+    <section class="section section-categories reveal">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow" data-i18n="categories.eyebrow"
+              >01 — Коллекции</span
+            >
+            <h2 class="section-title" data-i18n="categories.title">
+              Категории мебели
+            </h2>
+          </div>
+          <a href="catalog.html" class="link-arrow" data-i18n="categories.all"
+            >Все категории →</a
+          >
+        </div>
+        <div class="categories-grid" id="categoriesGrid"></div>
+      </div>
+    </section>
+
+    <section class="section section-products reveal">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow" data-i18n="popular.eyebrow"
+              >02 — Избранное</span
+            >
+            <h2 class="section-title" data-i18n="popular.title">
+              Популярные модели
+            </h2>
+          </div>
+          <a href="catalog.html" class="link-arrow" data-i18n="popular.all"
+            >Весь каталог →</a
+          >
+        </div>
+        <div class="products-grid" id="popularProducts"></div>
+      </div>
+    </section>
+
+    <section class="section section-custom reveal">
+      <div class="container custom-layout">
+        <div class="custom-text">
+          <span class="section-eyebrow" data-i18n="custom.eyebrow"
+            >03 — Индивидуальный заказ</span
+          >
+          <h2 class="section-title" data-i18n="custom.title">
+            Мебель, сделанная по вашим размерам
+          </h2>
+          <p class="custom-lead" data-i18n="custom.lead">
+            Каждый проект начинается с диалога. Мы создаём мебель, которая точно
+            вписывается в ваше пространство и отражает ваш стиль.
+          </p>
+          <ul class="feature-list">
+            <li data-i18n="custom.f1">Точные замеры и 3D-визуализация</li>
+            <li data-i18n="custom.f2">Более 50 материалов и оттенков</li>
+            <li data-i18n="custom.f3">Гарантия 5 лет на конструкцию</li>
+            <li data-i18n="custom.f4">Срок изготовления от 14 дней</li>
+          </ul>
+          <a
+            href="configurator.html"
+            class="btn btn-dark"
+            data-i18n="custom.cta"
+            >Создать проект</a
+          >
+        </div>
+        <div class="custom-media">
+          <img
+            src="https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?q=80&w=1200&auto=format&fit=crop"
+            alt="Custom furniture"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-advantages reveal">
+      <div class="container">
+        <div class="section-head section-head-center">
+          <div>
+            <span class="section-eyebrow" data-i18n="adv.eyebrow"
+              >04 — Почему мы</span
+            >
+            <h2 class="section-title" data-i18n="adv.title">
+              Принципы нашей работы
+            </h2>
+          </div>
+        </div>
+        <div class="advantages-grid">
+          <div class="advantage">
+            <svg
+              width="40"
+              height="40"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.2"
+            >
+              <path d="M12 2L3 7l9 5 9-5-9-5zM3 17l9 5 9-5M3 12l9 5 9-5" />
+            </svg>
+            <h3 data-i18n="adv.t1">Качество материалов</h3>
+            <p data-i18n="adv.p1">
+              Работаем только с проверенными поставщиками и сертифицированными
+              материалами.
+            </p>
+          </div>
+          <div class="advantage">
+            <svg
+              width="40"
+              height="40"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.2"
+            >
+              <rect x="3" y="3" width="18" height="18" rx="1" />
+              <line x1="3" y1="9" x2="21" y2="9" />
+              <line x1="9" y1="21" x2="9" y2="9" />
+            </svg>
+            <h3 data-i18n="adv.t2">Индивидуальный подход</h3>
+            <p data-i18n="adv.p2">
+              Каждый проект — уникальное решение, созданное под ваши
+              потребности.
+            </p>
+          </div>
+          <div class="advantage">
+            <svg
+              width="40"
+              height="40"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.2"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 6v6l4 2" />
+            </svg>
+            <h3 data-i18n="adv.t3">Точные сроки</h3>
+            <p data-i18n="adv.p3">
+              Собственное производство позволяет соблюдать сроки и
+              контролировать качество.
+            </p>
+          </div>
+          <div class="advantage">
+            <svg
+              width="40"
+              height="40"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.2"
+            >
+              <path d="M20 7L9 18l-5-5" />
+            </svg>
+            <h3 data-i18n="adv.t4">Полный цикл</h3>
+            <p data-i18n="adv.p4">
+              От замера до установки — берём на себя все этапы производства.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-projects reveal">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow" data-i18n="projects.eyebrow"
+              >05 — Портфолио</span
+            >
+            <h2 class="section-title" data-i18n="projects.title">
+              Реализованные проекты
+            </h2>
+          </div>
+          <a href="projects.html" class="link-arrow" data-i18n="projects.all"
+            >Все проекты →</a
+          >
+        </div>
+        <div class="projects-grid" id="projectsGrid"></div>
+      </div>
+    </section>
+
+    <section class="section section-process reveal">
+      <div class="container">
+        <div class="section-head section-head-center">
+          <div>
+            <span class="section-eyebrow" data-i18n="process.eyebrow"
+              >06 — Процесс</span
+            >
+            <h2 class="section-title" data-i18n="process.title">
+              Как мы работаем
+            </h2>
+          </div>
+        </div>
+        <div class="process-steps">
+          <div class="step">
+            <span class="step-num">01</span>
+            <h3 data-i18n="process.s1t">Консультация</h3>
+            <p data-i18n="process.s1p">
+              Обсуждаем ваши пожелания, делаем замеры помещения.
+            </p>
+          </div>
+          <div class="step">
+            <span class="step-num">02</span>
+            <h3 data-i18n="process.s2t">Проектирование</h3>
+            <p data-i18n="process.s2p">
+              Создаём 3D-визуализацию и согласовываем смету.
+            </p>
+          </div>
+          <div class="step">
+            <span class="step-num">03</span>
+            <h3 data-i18n="process.s3t">Производство</h3>
+            <p data-i18n="process.s3p">
+              Изготавливаем мебель с контролем качества на каждом этапе.
+            </p>
+          </div>
+          <div class="step">
+            <span class="step-num">04</span>
+            <h3 data-i18n="process.s4t">Доставка и установка</h3>
+            <p data-i18n="process.s4p">
+              Привозим и устанавливаем готовую мебель у вас дома.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-reviews reveal">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow" data-i18n="reviews.eyebrow"
+              >07 — Отзывы</span
+            >
+            <h2 class="section-title" data-i18n="reviews.title">
+              Что говорят клиенты
+            </h2>
+          </div>
+          <a
+            href="contacts.html#review-form"
+            class="link-arrow"
+            data-i18n="reviews.leave"
+            >Оставить отзыв →</a
+          >
+        </div>
+        <div class="reviews-grid" id="reviewsGrid"></div>
+      </div>
+    </section>
+
+    <section class="section section-calculator reveal">
+      <div class="container">
+        <div class="calc-box">
+          <div class="calc-head">
+            <span class="section-eyebrow" data-i18n="calc.eyebrow"
+              >08 — Расчёт</span
+            >
+            <h2 class="section-title" data-i18n="calc.title">
+              Рассчитать стоимость
+            </h2>
+            <p data-i18n="calc.lead">
+              Получите предварительный расчёт стоимости вашего проекта
+            </p>
+          </div>
+          <form class="calc-form" id="calcForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label data-i18n="calc.type">Тип мебели</label>
+                <select name="type" required>
+                  <option value="" data-i18n="calc.select">Выберите тип</option>
+                  <option value="wardrobe" data-i18n="calc.wardrobe">
+                    Шкаф
+                  </option>
+                  <option value="kitchen" data-i18n="calc.kitchen">
+                    Кухня
+                  </option>
+                  <option value="closet" data-i18n="calc.closet">
+                    Гардеробная
+                  </option>
+                  <option value="hallway" data-i18n="calc.hallway">
+                    Прихожая
+                  </option>
+                  <option value="other" data-i18n="calc.other">Другое</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label data-i18n="calc.area">Площадь (м²)</label>
+                <input
+                  type="number"
+                  name="area"
+                  placeholder="3"
+                  min="1"
+                  step="0.1"
+                  required
+                />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label data-i18n="calc.name">Ваше имя</label>
+                <input type="text" name="name" required />
+              </div>
+              <div class="form-group">
+                <label data-i18n="calc.phone">Телефон</label>
+                <input
+                  type="tel"
+                  name="phone"
+                  placeholder="+998 (__) ___-__-__"
+                  required
+                />
+              </div>
+            </div>
+            <button
+              type="submit"
+              class="btn btn-dark btn-full"
+              data-i18n="calc.submit"
+            >
+              Получить расчёт
+            </button>
+            <p class="calc-estimate-line"><span data-i18n="calc.estimateLine">Предварительная стоимость:</span> <strong id="calcEstimate">—</strong></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <a href="index.html" class="footer-brand">
+              <span class="brand-mark">F</span>
+              <span class="brand-text">FurnitureFlow</span>
+            </a>
+            <p data-i18n="footer.about">
+              Создаём премиальную мебель для дома и бизнеса с 2015 года.
+            </p>
+          </div>
+          <div class="footer-col">
+            <h4 data-i18n="footer.catalog">Каталог</h4>
+            <ul>
+              <li>
+                <a href="catalog.html?category=divany" data-i18n="cat.sofas"
+                  >Диваны</a
+                >
+              </li>
+              <li>
+                <a href="catalog.html?category=krovati" data-i18n="cat.beds"
+                  >Кровати</a
+                >
+              </li>
+              <li>
+                <a href="catalog.html?category=stoly" data-i18n="cat.tables"
+                  >Столы</a
+                >
+              </li>
+              <li>
+                <a href="catalog.html?category=kuhni" data-i18n="cat.kitchens"
+                  >Кухни</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4 data-i18n="footer.company">Компания</h4>
+            <ul>
+              <li><a href="about.html" data-i18n="nav.about">О компании</a></li>
+              <li>
+                <a href="projects.html" data-i18n="nav.projects">Проекты</a>
+              </li>
+              <li>
+                <a href="contacts.html" data-i18n="nav.contacts">Контакты</a>
+              </li>
+              <li>
+                <a href="admin/index.html" data-i18n="footer.admin"
+                  >Админ-панель</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4 data-i18n="footer.contacts">Контакты</h4>
+            <ul class="footer-contacts">
+              <li>
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                >
+                  <path
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+                  />
+                </svg>
+                +998 (90) 123-45-67
+              </li>
+              <li>
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                >
+                  <path
+                    d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+                  />
+                  <polyline points="22,6 12,13 2,6" />
+                </svg>
+                info@furnitureflow.uz
+              </li>
+              <li>
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                >
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+                <span data-i18n="footer.address"
+                  >Ташкент, ул. Амира Темура, 123</span
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>
+            © 2026 FurnitureFlow.
+            <span data-i18n="footer.rights">Все права защищены.</span>
+          </p>
+          <p class="demo-notice" data-i18n="footer.demo">
+            Демонстрационная версия платформы RNR TECH
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script type="module" src="assets/js/app.js"></script>
+    <script type="module" src="assets/js/home.js"></script>
+  </body>
+</html>

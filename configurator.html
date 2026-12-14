@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ru" data-lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Конфигуратор — FurnitureFlow</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-inner">
+            <a href="index.html" class="navbar-brand">
+                <span class="brand-mark">F</span>
+                <span class="brand-text">FurnitureFlow</span>
+            </a>
+            <button class="navbar-toggle" id="navbarToggle"><span></span><span></span><span></span></button>
+            <div class="navbar-menu" id="navbarMenu">
+                <a href="catalog.html" data-i18n="nav.catalog">Каталог</a>
+                <a href="configurator.html" data-i18n="nav.configurator">Конфигуратор</a>
+                <a href="projects.html" data-i18n="nav.projects">Проекты</a>
+                <a href="about.html" data-i18n="nav.about">О компании</a>
+                <a href="contacts.html" data-i18n="nav.contacts">Контакты</a>
+                <div class="navbar-tools">
+                    <div class="lang-dropdown" id="langDropdown">
+                        <button class="lang-current" id="langCurrent">
+                            <span class="lang-flag flag-ru" id="langFlag"></span>
+                            <span id="langCode">RU</span>
+                            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                        </button>
+                        <div class="lang-menu">
+                            <button data-lang="ru" class="active"><span class="lang-flag flag-ru"></span>Русский</button>
+                            <button data-lang="uz"><span class="lang-flag flag-uz"></span>O'zbekcha</button>
+                            <button data-lang="en"><span class="lang-flag flag-en"></span>English</button>
+                        </div>
+                    </div>
+                    <div class="currency-toggle" id="currencyToggle">
+                        <button data-currency="UZS" class="active">UZS</button>
+                        <button data-currency="USD">USD</button>
+                    </div>
+                    <a href="account.html" class="nav-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg></a>
+                    <a href="cart.html" class="nav-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2l-2 4v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6l-2-4H6z"/><path d="M4 6h16"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span class="cart-count" id="cartCount">0</span></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <span class="section-eyebrow" data-i18n="configurator.eyebrow">Индивидуальный заказ</span>
+            <h1 data-i18n="configurator.title">Конфигуратор мебели</h1>
+            <p data-i18n="configurator.subtitle">Создайте мебель по вашим размерам и предпочтениям</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="configurator-layout">
+            <div class="configurator-main">
+                <div class="config-steps" id="configSteps">
+                    <div class="config-step-indicator active" data-step="1"><span>01</span> <span data-i18n="cfg.step1">Тип</span></div>
+                    <div class="config-step-indicator" data-step="2"><span>02</span> <span data-i18n="cfg.step2">Размеры</span></div>
+                    <div class="config-step-indicator" data-step="3"><span>03</span> <span data-i18n="cfg.step3">Материал</span></div>
+                    <div class="config-step-indicator" data-step="4"><span>04</span> <span data-i18n="cfg.step4">Цвет</span></div>
+                    <div class="config-step-indicator" data-step="5"><span>05</span> <span data-i18n="cfg.step5">Опции</span></div>
+                    <div class="config-step-indicator" data-step="6"><span>06</span> <span data-i18n="cfg.step6">Контакты</span></div>
+                </div>
+
+                <div class="config-panel">
+                    <div class="config-step active" data-step="1">
+                        <h3 data-i18n="cfg.typeTitle">Выберите тип мебели</h3>
+                        <div class="config-options" id="typeOptions">
+                            <div class="config-option" data-value="wardrobe" data-i18n="cfg.wardrobe">Шкаф</div>
+                            <div class="config-option" data-value="kitchen" data-i18n="cfg.kitchen">Кухня</div>
+                            <div class="config-option" data-value="closet" data-i18n="cfg.closet">Гардеробная</div>
+                            <div class="config-option" data-value="hallway" data-i18n="cfg.hallway">Прихожая</div>
+                            <div class="config-option" data-value="bedroom" data-i18n="cfg.bedroom">Спальня</div>
+                            <div class="config-option" data-value="living" data-i18n="cfg.living">Гостиная</div>
+                            <div class="config-option" data-value="office" data-i18n="cfg.office">Офис</div>
+                            <div class="config-option" data-value="other" data-i18n="cfg.other">Другое</div>
+                        </div>
+                    </div>
+
+                    <div class="config-step" data-step="2">
+                        <h3 data-i18n="cfg.dimTitle">Укажите размеры (см)</h3>
+                        <div class="config-dimensions">
+                            <div class="form-group">
+                                <label data-i18n="cfg.width">Ширина</label>
+                                <input type="number" id="cfgWidth" placeholder="200" min="50" max="500" required>
+                            </div>
+                            <div class="form-group">
+                                <label data-i18n="cfg.height">Высота</label>
+                                <input type="number" id="cfgHeight" placeholder="240" min="50" max="300" required>
+                            </div>
+                            <div class="form-group">
+                                <label data-i18n="cfg.depth">Глубина</label>
+                                <input type="number" id="cfgDepth" placeholder="60" min="30" max="100" required>
+                            </div>
+                        </div>
+                        <div class="config-preview">
+                            <div class="config-preview-furniture" id="cfgPreview" style="background: var(--brown);"></div>
+                        </div>
+                    </div>
+
+                    <div class="config-step" data-step="3">
+                        <h3 data-i18n="cfg.matTitle">Выберите материал</h3>
+                        <div class="config-options" id="materialOptions">
+                            <div class="config-option" data-value="ldsp" data-i18n="cfg.ldsp">ЛДСП Egger</div>
+                            <div class="config-option" data-value="mdf" data-i18n="cfg.mdf">МДФ эмаль</div>
+                            <div class="config-option" data-value="wood" data-i18n="cfg.wood">Массив дерева</div>
+                            <div class="config-option" data-value="veneer" data-i18n="cfg.veneer">Шпон</div>
+                            <div class="config-option" data-value="plastic" data-i18n="cfg.plastic">Пластик</div>
+                            <div class="config-option" data-value="glass" data-i18n="cfg.glass">Стекло</div>
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="cfg.surface">Тип поверхности</label>
+                            <select id="cfgSurface">
+                                <option value="matte" data-i18n="cfg.matte">Матовая</option>
+                                <option value="glossy" data-i18n="cfg.glossy">Глянцевая</option>
+                                <option value="satin" data-i18n="cfg.satin">Сатиновая</option>
+                                <option value="textured" data-i18n="cfg.textured">Текстурная</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="config-step" data-step="4">
+                        <h3 data-i18n="cfg.colorTitle">Выберите цвет</h3>
+                        <div class="config-colors" id="colorOptions">
+                            <div class="config-color" data-value="white" style="background:#F5F5F0" title="Белый"></div>
+                            <div class="config-color" data-value="cream" style="background:#E8DCC4" title="Кремовый"></div>
+                            <div class="config-color" data-value="beige" style="background:#C8B89A" title="Бежевый"></div>
+                            <div class="config-color" data-value="oak" style="background:#A67B5B" title="Дуб"></div>
+                            <div class="config-color" data-value="walnut" style="background:#6B4423" title="Орех"></div>
+                            <div class="config-color" data-value="wenge" style="background:#3D2B1F" title="Венге"></div>
+                            <div class="config-color" data-value="graphite" style="background:#383838" title="Графит"></div>
+                            <div class="config-color" data-value="black" style="background:#1A1A1A" title="Чёрный"></div>
+                            <div class="config-color" data-value="sage" style="background:#8A9A7B" title="Шалфей"></div>
+                            <div class="config-color" data-value="blue" style="background:#4A6B8A" title="Синий"></div>
+                        </div>
+                    </div>
+
+                    <div class="config-step" data-step="5">
+                        <h3 data-i18n="cfg.optTitle">Дополнительные опции</h3>
+                        <div class="config-options" id="extrasOptions">
+                            <div class="config-option" data-value="mirror" data-i18n="cfg.mirror">Зеркало</div>
+                            <div class="config-option" data-value="light" data-i18n="cfg.light">Подсветка LED</div>
+                            <div class="config-option" data-value="drawers" data-i18n="cfg.drawers">Выдвижные ящики</div>
+                            <div class="config-option" data-value="pantograph" data-i18n="cfg.pantograph">Пантограф</div>
+                            <div class="config-option" data-value="softclose" data-i18n="cfg.softclose">Доводчики</div>
+                            <div class="config-option" data-value="island" data-i18n="cfg.island">Остров</div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label data-i18n="cfg.quantity">Количество</label>
+                                <input type="number" id="cfgQuantity" value="1" min="1" max="20">
+                            </div>
+                            <div class="form-group">
+                                <label data-i18n="cfg.deadline">Желаемый срок</label>
+                                <input type="date" id="cfgDeadline">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="config-step" data-step="6">
+                        <h3 data-i18n="cfg.contactTitle">Ваши контакты</h3>
+                        <div class="form-group">
+                            <label data-i18n="cfg.name">Ваше имя</label>
+                            <input type="text" id="cfgName" required>
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="cfg.phone">Телефон</label>
+                            <input type="tel" id="cfgPhone" placeholder="+998 (__) ___-__-__" required>
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="cfg.email">Email</label>
+                            <input type="email" id="cfgEmail">
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="cfg.comment">Комментарий</label>
+                            <textarea id="cfgComment" rows="4"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="config-nav">
+                        <button class="btn btn-outline" id="cfgPrev" style="display:none" data-i18n="cfg.prev">Назад</button>
+                        <button class="btn btn-dark" id="cfgNext" data-i18n="cfg.next">Далее</button>
+                    </div>
+                </div>
+            </div>
+
+            <aside class="config-summary">
+                <h3 data-i18n="cfg.summary">Ваша конфигурация</h3>
+                <div id="summaryContent">
+                    <div class="summary-item"><span class="summary-item-label" data-i18n="cfg.sType">Тип</span><span class="summary-item-value" id="sumType">—</span></div>
+                    <div class="summary-item"><span class="summary-item-label" data-i18n="cfg.sSize">Размеры</span><span class="summary-item-value" id="sumSize">—</span></div>
+                    <div class="summary-item"><span class="summary-item-label" data-i18n="cfg.sMaterial">Материал</span><span class="summary-item-value" id="sumMaterial">—</span></div>
+                    <div class="summary-item"><span class="summary-item-label" data-i18n="cfg.sColor">Цвет</span><span class="summary-item-value" id="sumColor">—</span></div>
+                    <div class="summary-item"><span class="summary-item-label" data-i18n="cfg.sSurface">Поверхность</span><span class="summary-item-value" id="sumSurface">—</span></div>
+                    <div class="summary-item"><span class="summary-item-label" data-i18n="cfg.sExtras">Опции</span><span class="summary-item-value" id="sumExtras">—</span></div>
+                    <div class="summary-item"><span class="summary-item-label" data-i18n="cfg.sQty">Количество</span><span class="summary-item-value" id="sumQty">1</span></div>
+                </div>
+                <div class="summary-total-row">
+                    <span class="summary-total-label" data-i18n="cfg.estimate">Предварительно</span>
+                    <span class="summary-total-value" id="sumTotal">0</span>
+                </div>
+                <p class="config-disclaimer" data-i18n="cfg.disclaimer">Расчёт является предварительным и не является публичной офертой. Точная стоимость определяется после замера.</p>
+            </aside>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 FurnitureFlow</p>
+                <p class="demo-notice" data-i18n="footer.demo">Демонстрационная версия платформы RNR TECH</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="toast-container" id="toastContainer"></div>
+    <script type="module" src="assets/js/app.js"></script>
+    <script type="module" src="assets/js/configurator.js"></script>
+</body>
+</html>

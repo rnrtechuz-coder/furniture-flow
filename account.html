@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru" data-lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кабинет — FurnitureFlow</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-inner">
+            <a href="index.html" class="navbar-brand">
+                <span class="brand-mark">F</span>
+                <span class="brand-text">FurnitureFlow</span>
+            </a>
+            <button class="navbar-toggle" id="navbarToggle"><span></span><span></span><span></span></button>
+            <div class="navbar-menu" id="navbarMenu">
+                <a href="catalog.html" data-i18n="nav.catalog">Каталог</a>
+                <a href="configurator.html" data-i18n="nav.configurator">Конфигуратор</a>
+                <a href="projects.html" data-i18n="nav.projects">Проекты</a>
+                <a href="about.html" data-i18n="nav.about">О компании</a>
+                <a href="contacts.html" data-i18n="nav.contacts">Контакты</a>
+                <div class="navbar-tools">
+                    <div class="lang-dropdown" id="langDropdown">
+                        <button class="lang-current" id="langCurrent">
+                            <span class="lang-flag flag-ru" id="langFlag"></span>
+                            <span id="langCode">RU</span>
+                            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                        </button>
+                        <div class="lang-menu">
+                            <button data-lang="ru" class="active"><span class="lang-flag flag-ru"></span>Русский</button>
+                            <button data-lang="uz"><span class="lang-flag flag-uz"></span>O'zbekcha</button>
+                            <button data-lang="en"><span class="lang-flag flag-en"></span>English</button>
+                        </div>
+                    </div>
+                    <div class="currency-toggle" id="currencyToggle">
+                        <button data-currency="UZS" class="active">UZS</button>
+                        <button data-currency="USD">USD</button>
+                    </div>
+                    <a href="account.html" class="nav-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg></a>
+                    <a href="cart.html" class="nav-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2l-2 4v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6l-2-4H6z"/><path d="M4 6h16"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span class="cart-count" id="cartCount">0</span></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <span class="section-eyebrow" data-i18n="account.eyebrow">Личный кабинет</span>
+            <h1 data-i18n="account.title">Мой кабинет</h1>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="account-layout">
+            <aside class="account-nav" id="accountNav">
+                <a href="#" data-tab="orders" class="active" data-i18n="account.orders">Мои заказы</a>
+                <a href="#" data-tab="custom" data-i18n="account.custom">Индивидуальные заявки</a>
+                <a href="#" data-tab="favorites" data-i18n="account.favorites">Избранное</a>
+                <a href="#" data-tab="profile" data-i18n="account.profile">Профиль</a>
+            </aside>
+            <div class="account-panel" id="accountPanel"></div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 FurnitureFlow</p>
+                <p class="demo-notice" data-i18n="footer.demo">Демонстрационная версия платформы RNR TECH</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="toast-container" id="toastContainer"></div>
+    <script type="module" src="assets/js/app.js"></script>
+    <script type="module" src="assets/js/account.js"></script>
+</body>
+</html>
